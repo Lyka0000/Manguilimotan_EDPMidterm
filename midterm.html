@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Event Driven Portfolio Website</title>
+<link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+<div class="hamburger">☰</div>
+
+<div class="sidebar" id="sidebar">
+  <a href="#hero">Hero</a>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#video">Video</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<section class="hero" id="hero">
+  WELCOME
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>This is my portfolio website.</p>
+</section>
+
+<section id="projects" class="projects">
+  <h2>Projects</h2>
+  <div class="card"><img src="https://picsum.photos/200/150?random=1" alt="Project 1" /></div>
+  <div class="card"><img src="https://picsum.photos/200/150?random=2" alt="Project 2" /></div>
+</section>
+
+<section id="video">
+  <h2>Featured Video</h2>
+  <video id="featuredVideo" muted loop>
+    <source src="media/video.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <p>HTML, CSS, JavaScript, AI prompts</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: hello@gmail.com</p>
+</section>
+
+<script>
+
+  const hero = document.querySelector('.hero');
+  window.addEventListener('scroll', () => {
+    hero.style.backgroundPositionY = `${window.scrollY * 0.5}px`;
+  });
+
+  const sidebar = document.getElementById('sidebar');
+  const hamburger = document.querySelector('.hamburger');
+
+  hamburger.addEventListener('click', e => {
+    e.stopPropagation();
+    sidebar.classList.toggle('active');
+  });
+
+  document.addEventListener('click', e => {
+    if (!sidebar.contains(e.target) && !hamburger.contains(e.target)) {
+      sidebar.classList.remove('active');
+    }
+  });
+
+  
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') sidebar.classList.remove('active');
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+    if (e.key === 'ArrowUp') window.scrollBy({ top: -window.innerHeight, behavior: 'smooth' });
+  });
+
+  const video = document.getElementById('featuredVideo');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) video.play();
+      else video.pause();
+    });
+  }, { threshold: 0.5 });
+  observer.observe(video);
+
+  video.addEventListener('click', () => {
+    video.paused ? video.play() : video.pause();
+  });
+
+  document.body.addEventListener('dblclick', () => {
+    document.body.classList.toggle('dark');
+  });
+
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && sidebar.classList.contains('active')) {
+      sidebar.classList.remove('active');
+    }
+  });
+</script>
+
+</body>
+</html>
